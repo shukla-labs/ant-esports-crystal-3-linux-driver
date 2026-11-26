@@ -34,6 +34,16 @@ sudo make install
 
 On other distributions, install a C compiler, `make` and `git` with your package manager (for example `sudo dnf install gcc make git` on Fedora, or `sudo pacman -S base-devel git` on Arch), then run the same last four commands.
 
+### Installing a specific release
+
+`git clone` gets the latest code. To install a tested release instead, clone its tag:
+
+```bash
+git clone --branch v1.0.0 --depth 1 https://github.com/shukla-labs/ant-esports-crystal-3-linux-driver.git
+```
+
+If you don't use git, download the source zip from the [Releases](https://github.com/shukla-labs/ant-esports-crystal-3-linux-driver/releases) page, extract it, and run `make` and `sudo make install` inside the folder.
+
 `sudo make install` does the following:
 
 - creates a system user `ant-display` with no login and no home directory
