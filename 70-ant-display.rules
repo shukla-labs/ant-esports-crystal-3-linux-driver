@@ -1,0 +1,3 @@
+# Ant Esports Crystal 3 temperature display: let the ant-display service user
+# write to the display without running as root.
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="0145", ATTRS{idProduct}=="1001", GROUP="ant-display", MODE="0660"

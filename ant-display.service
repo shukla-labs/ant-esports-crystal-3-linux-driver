@@ -1,0 +1,25 @@
+[Unit]
+Description=Ant Esports Crystal 3 CPU/GPU temperature display
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/ant_display
+User=ant-display
+Group=ant-display
+Restart=always
+RestartSec=2
+
+# The service only needs to read sensors, run nvidia-smi and write to the
+# display's hidraw node (group access granted by 70-ant-display.rules).
+CapabilityBoundingSet=
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+
+[Install]
+WantedBy=multi-user.target
