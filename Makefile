@@ -16,7 +16,7 @@ $(BIN): ant_display.c
 
 install: $(BIN)
 	id -u $(SVC_USER) >/dev/null 2>&1 || \
-		useradd --system --no-create-home --shell /usr/sbin/nologin $(SVC_USER)
+		useradd --system --no-create-home --home-dir /nonexistent --shell /usr/sbin/nologin $(SVC_USER)
 	install -Dm755 $(BIN) $(PREFIX)/bin/$(BIN)
 	install -Dm644 $(UDEV_RULE) /etc/udev/rules.d/$(UDEV_RULE)
 	sed 's|/usr/local/bin/|$(PREFIX)/bin/|' $(SERVICE) > /etc/systemd/system/$(SERVICE)

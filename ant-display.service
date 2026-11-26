@@ -1,5 +1,8 @@
 [Unit]
 Description=Ant Esports Crystal 3 CPU/GPU temperature display
+# Keep retrying if the display is not ready yet at boot (default limit
+# would give up after 5 failed starts in 10 seconds).
+StartLimitIntervalSec=0
 
 [Service]
 Type=simple
